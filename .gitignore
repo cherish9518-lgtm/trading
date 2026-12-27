@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+# 백테스트 결과물 (다시 만들 수 있음)
+runs/*/artifacts/
+runs/*/logs/
+data/

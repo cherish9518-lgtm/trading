@@ -1,0 +1,10 @@
+{
+  "codes": ["005930.KS"],
+  "start_date": "2025-01-02",
+  "end_date": "2026-12-24",
+  "source": "auto",
+  "interval": "1D",
+  "engine": "daily",
+  "initial_cash": 10000000,
+  "extra_slippage_bps": 5
+}
