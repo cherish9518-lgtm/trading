@@ -1,18 +1,163 @@
 
-/* ── 내 양식 (밝은 화면만): 하얀 바탕 · 먹색 글자 · 파랑 강조 · 둥근 모서리 ── */
+/* ── 내 양식: 매거진 (시안 3) ─────────────────────────────────────────────
+   종이색 바탕 · 명조 헤드라인 · 가는 선 · 짙은 초록.
+   색은 전부 아래 변수에서 나온다. 밝은 화면과 어두운 화면을 따로 정한다. */
 @layer base {
   :root:not(.dark) {
-    --background: 0 0% 100%;
-    --foreground: 230 9% 13%;
-    --card: 0 0% 100%;
-    --card-foreground: 230 9% 13%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 9% 13%;
-    --primary: 214 82% 46%;
-    --primary-foreground: 0 0% 100%;
-    --muted: 220 16% 96%;
-    --muted-foreground: 220 6% 40%;
-    --border: 220 13% 88%;
-    --radius: 0.9rem;
+    --background: 48 22% 95%;
+    --foreground: 0 0% 7%;
+    --card: 48 22% 95%;
+    --card-foreground: 0 0% 7%;
+    --popover: 48 22% 97%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 152 50% 22%;
+    --primary-foreground: 48 22% 95%;
+    --muted: 48 14% 90%;
+    --muted-foreground: 0 0% 30%;
+    --border: 0 0% 7%;
+    --success: 152 50% 22%;
+    --danger: 4 71% 41%;
+    --radius: 0rem;
   }
+  .dark {
+    --background: 40 6% 8%;
+    --foreground: 48 22% 92%;
+    --card: 40 6% 8%;
+    --card-foreground: 48 22% 92%;
+    --popover: 40 6% 11%;
+    --popover-foreground: 48 22% 92%;
+    --primary: 150 38% 62%;
+    --primary-foreground: 40 6% 8%;
+    --muted: 40 5% 15%;
+    --muted-foreground: 48 8% 68%;
+    --border: 48 22% 92%;
+    --success: 150 38% 62%;
+    --danger: 6 78% 68%;
+    --radius: 0rem;
+  }
+}
+
+/* 모서리는 전부 각지게. 알약·점처럼 원래 둥근 것만 남긴다. */
+* { border-radius: 0 !important; }
+.rounded-full { border-radius: 9999px !important; }
+
+body, button, input, select, textarea {
+  font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+
+/* 쪽 제목: 영문·숫자는 Instrument Serif, 한글은 함렛 */
+h1 {
+  font-family: "Instrument Serif", "Hahmlet Variable", "AppleMyungjo", serif !important;
+  font-weight: 400 !important;
+  font-size: 40px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.01em !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+
+/* 옆 메뉴 */
+aside { border-inline-end: 1px solid hsl(var(--foreground)) !important; }
+nav a[aria-current="page"] {
+  background: none !important;
+  color: hsl(var(--primary)) !important;
+  font-weight: 800 !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+/* 실험 상세의 결론 + 숫자 */
+[data-my="card"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 3px solid hsl(var(--foreground)) !important;
+  border-bottom: 1px solid hsl(var(--foreground)) !important;
+  padding: 18px 0 14px !important;
+}
+[data-my="chip"] {
+  background: none !important;
+  padding: 0 !important;
+  font-family: ui-monospace, Menlo, monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em;
+  font-weight: 700 !important;
+  color: hsl(var(--foreground)) !important;
+}
+[data-my="chip"]::before { content: "결론 — "; }
+[data-my="chip"][data-tone="negative"] { color: hsl(var(--danger)) !important; }
+[data-my="chip"][data-tone="positive"] { color: hsl(var(--success)) !important; }
+[data-my="lines"] {
+  margin-top: 10px !important;
+  font-family: "Hahmlet Variable", "AppleMyungjo", serif !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: hsl(var(--muted-foreground)) !important;
+  columns: 2;
+  column-gap: 40px;
+}
+[data-my="lines"] li { break-inside: avoid; }
+[data-my="lines"] li:first-child {
+  column-span: all;
+  font-size: 38px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em;
+  color: hsl(var(--foreground)) !important;
+  margin-bottom: 10px;
+}
+[data-my="key"] {
+  gap: 0 !important;
+  border-top: 1px solid hsl(var(--foreground));
+  margin-top: 6px;
+}
+[data-my="tile"] {
+  background: transparent !important;
+  padding: 12px 16px 8px !important;
+  border-left: 1px solid hsl(var(--foreground));
+}
+[data-my="key"] [data-my="tile"]:first-child { border-left: 0; padding-left: 0 !important; }
+[data-my="more"] [data-my="tile"] { border-left: 0; padding-left: 0 !important; border-top: 1px solid hsl(var(--foreground) / 0.3); }
+[data-my="t-label"] {
+  font-family: ui-monospace, Menlo, monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.12em;
+  color: hsl(var(--muted-foreground)) !important;
+}
+[data-my="t-value"] {
+  font-family: "Instrument Serif", serif !important;
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+}
+[data-my="t-value"] span[aria-hidden] { display: none; }
+[data-my="more"] [data-my="t-value"] { font-size: 26px !important; }
+[data-my="t-gloss"] { font-size: 11px !important; }
+[data-my="more"] summary {
+  font-family: ui-monospace, Menlo, monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+}
+
+/* 탭: 밑줄로만 */
+[role="tab"] {
+  background: none !important;
+  border-bottom: 2px solid transparent !important;
+  font-size: 13px !important;
+  padding: 6px 10px !important;
+}
+[role="tab"][aria-selected="true"] {
+  color: hsl(var(--foreground)) !important;
+  border-bottom-color: hsl(var(--foreground)) !important;
+  font-weight: 800 !important;
+}
+
+/* 본문 카드: 상자 대신 위쪽 선 하나 */
+main .rounded-xl.border.bg-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid hsl(var(--foreground)) !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }

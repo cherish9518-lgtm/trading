@@ -14,6 +14,18 @@ from pathlib import Path
 UI = Path(__file__).resolve().parent
 FILES = ["ko.overrides.json", "navigation.ts", "MetricsCard.tsx", "theme.css", "apply.py"]
 
+# 화면에 넣는 글꼴. 화면이 바깥 주소의 글꼴을 막아 두어서(CSP) 빌드에 같이 넣어야 한다.
+FONT_PKGS = {
+    "pretendard": "1.3.9",                      # 본문 (한글·영문 고딕)
+    "@fontsource/instrument-serif": "6.0.0",    # 제목·큰 숫자 (영문 세리프)
+    "@fontsource-variable/hahmlet": "6.0.0",    # 헤드라인 (한글 명조, 함렛)
+}
+FONT_IMPORTS = [
+    'import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";',
+    'import "@fontsource/instrument-serif/400.css";',
+    'import "@fontsource-variable/hahmlet/index.css";',
+]
+
 
 def overlay_hash() -> str:
     h = hashlib.sha256()
@@ -28,6 +40,14 @@ def replace_once(path: Path, old: str, new: str) -> None:
     if text.count(old) != 1:
         sys.exit(f"[내 양식] {path.name}: 고칠 자리를 찾지 못했습니다 ({text.count(old)}곳). 화면 버전이 바뀌었는지 확인하세요.")
     path.write_text(text.replace(old, new), encoding="utf-8")
+
+
+def ensure_fonts(fe: Path) -> None:
+    missing = [f"{name}@{ver}" for name, ver in FONT_PKGS.items() if not (fe / "node_modules" / name).is_dir()]
+    if not missing:
+        return
+    print("[내 양식] 글꼴 받는 중:", ", ".join(missing))
+    subprocess.run(["npm", "install", "--no-save", "--no-audit", "--no-fund", "--silent", *missing], cwd=fe, check=True)
 
 
 def apply(src: Path) -> None:
@@ -79,10 +99,14 @@ def apply(src: Path) -> None:
         " benchmarkKind={String((run.run_card?.metrics as Record<string, unknown> | undefined)?.benchmark_kind ?? \"\")} />",
     )
 
-    # 4) 색·모서리
+    # 4) 글꼴
+    ensure_fonts(fe)
+    replace_once(fe / "src/main.tsx", 'import "./index.css";', "\n".join(FONT_IMPORTS) + '\nimport "./index.css";')
+
+    # 5) 색·모서리·글자 모양
     css = fe / "src/index.css"
     css.write_text(css.read_text(encoding="utf-8") + (UI / "theme.css").read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"[내 양식] 입혔습니다: 문구 {len(overrides)}개, 메뉴 순서, 지표 카드, 색")
+    print(f"[내 양식] 입혔습니다: 문구 {len(overrides)}개, 메뉴 순서, 지표 카드, 글꼴, 매거진 양식")
 
 
 if __name__ == "__main__":
