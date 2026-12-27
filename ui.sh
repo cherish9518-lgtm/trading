@@ -20,7 +20,7 @@ if [ "$(cat .vendor/built-version 2>/dev/null)" != "$STAMP" ]; then
   mkdir -p .vendor
   if [ "$(cat .vendor/source-version 2>/dev/null)" != "$VER" ]; then
     if [ -d "$SRC" ]; then mv "$SRC" ".vendor/old-$$"; fi
-    git clone --quiet --depth 1 --branch "v$VER" https://github.com/HKUDS/Vibe-Trading "$SRC"
+    git -c advice.detachedHead=false clone --quiet --depth 1 --branch "v$VER" https://github.com/HKUDS/Vibe-Trading "$SRC"
     (cd "$SRC/frontend" && npm ci --no-audit --no-fund --silent)
     echo "$VER" > .vendor/source-version
   fi
