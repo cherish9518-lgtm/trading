@@ -86,14 +86,14 @@ function verdict(m: Record<string, number>, held: boolean): { chip: string; tone
 
 function Tile({ k, v, tone, label }: { k: string; v: number; tone: Tone; label?: string }) {
   return (
-    <div className="min-w-0 rounded-lg bg-background px-3 py-2">
-      <p className="text-xs font-medium text-foreground">{label ?? LABEL[k] ?? k}</p>
-      <p className={cn("mt-0.5 font-mono text-base font-semibold tabular-nums", SENTIMENT[tone])}>
+    <div data-my="tile" className="min-w-0 rounded-lg bg-background px-3 py-2">
+      <p data-my="t-label" className="text-xs font-medium text-foreground">{label ?? LABEL[k] ?? k}</p>
+      <p data-my="t-value" className={cn("mt-0.5 font-mono text-base font-semibold tabular-nums", SENTIMENT[tone])}>
         {GLYPH[tone] != null && <span aria-hidden="true" className="me-0.5 align-middle text-[10px]">{GLYPH[tone]}</span>}
         {formatMetricVal(k, v)}
         {SR_KEY[tone] != null && <span className="sr-only"> {i18n.t(SR_KEY[tone]! as never)}</span>}
       </p>
-      <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{i18n.t(`metrics.gloss.${k}` as never)}</p>
+      <p data-my="t-gloss" className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{i18n.t(`metrics.gloss.${k}` as never)}</p>
     </div>
   );
 }
@@ -129,26 +129,26 @@ export const MetricsCard = memo(function MetricsCard({ metrics, compact = false,
   const v = verdict(metrics, held);
 
   return (
-    <div className="space-y-3 rounded-xl border border-border/60 bg-muted/30 p-4">
+    <div data-my="card" className="space-y-3 rounded-xl border border-border/60 bg-muted/30 p-4">
       {v && (
-        <div>
-          <span className={cn(
+        <div data-my="verdict">
+          <span data-my="chip" data-tone={neutral ? "neutral" : v.tone} className={cn(
             "inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold",
             neutral ? "bg-muted text-foreground"
               : v.tone === "positive" ? "bg-success/15 text-success" : "bg-danger/15 text-danger",
           )}>{v.chip}</span>
-          <ul className="mt-2 space-y-0.5 text-sm leading-relaxed text-foreground">
+          <ul data-my="lines" className="mt-2 space-y-0.5 text-sm leading-relaxed text-foreground">
             {v.lines.map((line) => <li key={line}>{line}</li>)}
           </ul>
         </div>
       )}
       {key.length > 0 && (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5">
+        <div data-my="key" className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5">
           {key.map((k) => <Tile key={k} k={k} v={metrics[k]} tone={toneOf(k)} label={labelOf(k)} />)}
         </div>
       )}
       {restCount > 0 && (
-        <details>
+        <details data-my="more">
           <summary className="cursor-pointer text-xs font-semibold text-muted-foreground hover:text-foreground">
             지표 전부 보기 ({restCount}개 더)
           </summary>

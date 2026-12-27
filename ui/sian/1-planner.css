@@ -1,0 +1,19 @@
+html:root:not(.dark){--background:0 0% 100%!important;--foreground:230 9% 13%!important;--card:0 0% 100%!important;--card-foreground:230 9% 13%!important;--popover:0 0% 100%!important;--muted:220 14% 96%!important;--muted-foreground:0 0% 42%!important;--border:214 89% 80%!important;--primary:220 12% 15%!important;--primary-foreground:0 0% 100%!important;--radius:1.25rem!important}
+body,button,input,select,textarea{font-family:Pretendard,system-ui,sans-serif!important}
+h1{font-family:"PlannerTitle",Pretendard,sans-serif!important;font-style:normal;font-weight:400!important;font-size:32px!important;line-height:1.1!important;letter-spacing:0!important;overflow:visible!important}
+aside{border-right:2px solid #1E1F24!important;border-inline-end:2px solid #1E1F24!important}
+nav a{border-radius:999px!important}
+nav a[aria-current=page]{background:#FDE047!important;color:#1E1F24!important;font-weight:700!important}
+[data-my=card]{background:#fff!important;border:2px solid #1E1F24!important;border-radius:24px!important;padding:20px!important}
+[data-my=chip]{background:#FDE047!important;color:#1E1F24!important;border:2px solid #1E1F24;padding:4px 14px!important;font-size:13px!important}
+[data-my=lines]{font-size:15px!important;line-height:1.7!important}
+[data-my=tile]{border:2px solid #1E1F24;border-radius:18px!important;padding:12px 14px!important}
+[data-my=key] [data-my=tile]:first-child{background:#FAFB96!important}
+[data-my=t-label]{font-size:13px!important;font-weight:700!important}
+[data-my=t-value]{font-size:21px!important}
+[data-my=more]{border-top:2px dotted #5B9EF5;padding-top:10px}
+[role=tab]{border-radius:999px!important;border:2px solid transparent}
+[role=tab][aria-selected=true]{background:#22252B!important;color:#fff!important}
+main .rounded-xl.border.bg-card{border:2px solid #1E1F24!important;border-radius:24px!important;box-shadow:none!important}
+main .border-b,main .border-t{border-style:dotted!important;border-color:#5B9EF5!important;border-width:0 0 2px 0}
+main button.rounded-md.border,main select{border:2px solid #1E1F24!important;border-radius:999px!important}

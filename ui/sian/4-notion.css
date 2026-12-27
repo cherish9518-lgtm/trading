@@ -1,0 +1,21 @@
+html:root:not(.dark){--background:0 0% 100%!important;--foreground:45 8% 20%!important;--card:0 0% 100%!important;--card-foreground:45 8% 20%!important;--popover:0 0% 100%!important;--muted:45 14% 96%!important;--muted-foreground:40 3% 44%!important;--border:60 3% 89%!important;--primary:209 78% 46%!important;--primary-foreground:0 0% 100%!important;--radius:0.3rem!important}
+body,button,input,select,textarea{font-family:Pretendard,system-ui,sans-serif!important}
+aside{background:#F7F6F3!important;border-right:1px solid #E9E9E7!important}
+nav a{border-radius:4px!important;color:#5F5E5B!important}
+nav a[aria-current=page]{background:rgba(55,53,47,.08)!important;color:#37352F!important;font-weight:600!important}
+h1{font-size:32px!important;font-weight:700!important;letter-spacing:-0.01em!important;line-height:1.2!important;overflow:visible!important}
+[data-my=card]{background:transparent!important;border:0!important;padding:4px 0 0!important}
+[data-my=verdict]{background:#F7F6F3;border-radius:4px;padding:16px 18px}
+[data-my=chip]{border-radius:3px!important;padding:2px 8px!important;font-size:13px!important;font-weight:600!important}
+[data-my=lines]{font-size:15.5px!important;line-height:1.75!important}
+[data-my=key]{display:block!important;margin-top:4px}
+[data-my=tile]{display:grid!important;grid-template-columns:170px 150px 1fr;align-items:baseline;background:transparent!important;border-radius:0!important;border-bottom:1px solid #E9E9E7;padding:9px 4px!important}
+[data-my=t-label]{font-size:14px!important;color:#787774!important;font-weight:400!important}
+[data-my=t-value]{font-family:Pretendard,sans-serif!important;font-size:15px!important;font-weight:600!important;margin:0!important}
+[data-my=t-value] span[aria-hidden]{display:none}
+[data-my=t-gloss]{font-size:13px!important;color:#9B9A97!important;margin:0!important}
+[data-my=more]{padding:4px}
+[data-my=more] summary{font-size:14px!important;color:#787774!important;font-weight:400!important}
+[role=tab]{background:none!important;border-radius:0!important;border-bottom:2px solid transparent!important;color:#787774!important;font-size:14px!important}
+[role=tab][aria-selected=true]{color:#37352F!important;border-bottom-color:#37352F!important;font-weight:600!important}
+main .rounded-xl.border.bg-card{border:1px solid #E9E9E7!important;border-radius:4px!important;box-shadow:none!important}
