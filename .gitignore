@@ -4,6 +4,13 @@ __pycache__/
 *.pyc
 .DS_Store
 # 백테스트 결과물 (다시 만들 수 있음)
-runs/*/artifacts/
-runs/*/logs/
+.vt/runs/*/artifacts/
+.vt/runs/*/logs/
 data/
+
+# 화면용 소스 (ui.sh 가 받는다)
+.vendor/
+# 화면의 채팅 기록 등은 .vt/ 에 쌓인다. 실험 폴더(.vt/runs = runs)만 올린다.
+.vt/*
+!.vt/runs/
+.vt/runs/*/run_card.*

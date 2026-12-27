@@ -5,8 +5,16 @@
 ## 구조
 
 - `runs/<이름>/config.json` + `runs/<이름>/code/signal_engine.py` = 실험 하나
-- `./run.sh runs/<이름>` 으로 실행. 결과는 `runs/<이름>/artifacts/` (git 제외)
-- 실행 폴더는 `runs/` 밖에 두면 엔진이 거부한다
+- `./new.sh <이름>` 으로 만들고 `./run.sh runs/<이름>` 으로 실행. 결과는 `runs/<이름>/artifacts/` (git 제외)
+- `runs` 는 `.vt/runs` 로 가는 심볼릭 링크다. 화면(리포트 보관함)이 링크 폴더를 읽지 않아서 실제 폴더가 `.vt/runs` 다. git 에는 `.vt/runs/...` 경로로 잡힌다
+- `./ui.sh` = 웹 화면. `.vt/` 가 엔진의 홈(`VIBE_TRADING_HOME`)이고 채팅 기록 등이 쌓인다 (runs 외 git 제외)
+- `vt.env` = 화면·실행 공통 설정 (비밀값 금지). 화면 채팅은 `claude-cli` 로 이 맥의 Claude Code 로그인을 쓴다
+- 엔진 버전은 `requirements.txt` 한 곳에서 정한다. `ui.sh` 가 같은 버전 태그로 화면을 만든다
+
+## 사용량
+
+- 규칙을 고치고 돌리는 일은 `signal_engine.py` 수정 + `./run.sh` 로 한다. 화면 채팅이나 Vibe-Trading 에이전트를 거치지 않는다 (모델 호출이 이중으로 든다).
+- 이 저장소에는 MCP 서버를 붙이지 않는다. 필요한 건 `./run.sh` 로 다 된다.
 
 ## 규칙
 
